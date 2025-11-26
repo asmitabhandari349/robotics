@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Robotics</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+         /* CSS Variables */
+        :root {
+            --brand-main: #7C5FDC;
+            --brand-dark: #6B46C1;
+            --brand-light: #A78BFA;
+            --header-dark: #1a1a2e;
+            --bg-dark: #0A0A0E;
+            --purple-accent: #6C40C5;
+            --purple-light: #A886F7;
+            --text-light: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--header-dark) 0%, #16213e 50%, #0f3460 100%);
+            color: #FFFFFF;
+            min-height: 100vh;
+        }
+
+        
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-slideInLeft {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+        
+        .animate-slideInRight {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; opacity: 0; }
+        .delay-200 { animation-delay: 0.2s; opacity: 0; }
+        .delay-300 { animation-delay: 0.3s; opacity: 0; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--brand-main) 0%, var(--brand-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(124, 95, 220, 0.15);
+        }
+
+        .btn-primary {
+            background-color: var(--brand-main);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-dark);
+        }
+
+        .accent-color {
+            color: var(--brand-main);
+        }
+
+        .accent-bg {
+            background-color: var(--brand-light);
+        }
+
+        .border-accent:focus {
+            border-color: var(--brand-main);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--brand-dark) 0%, var(--purple-accent) 100%);
+        }
+
+        .feature-gradient {
+            background: linear-gradient(135deg, var(--brand-main) 0%, var(--brand-dark) 100%);
+        }
+
+        /* Hero Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                transform: translateX(0) scaleY(1);
+            }
+            50% {
+                transform: translateX(20px) scaleY(1.1);
+            }
+        }
+
+        @keyframes bounce-slow {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(167, 139, 250, 0.6);
+            }
+        }
+
+        @keyframes scroll {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.05);
+            }
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .wave-line {
+            position: absolute;
+            width: 300px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: wave 4s ease-in-out infinite;
+        }
+
+        .contact-icon-bounce {
+            animation: bounce-slow 2s ease-in-out infinite;
+        }
+
+        .text-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator {
+            animation: scroll 2s ease-in-out infinite;
+        }
+
+        .animate-pulse-slow {
+            animation: pulse-slow 3s ease-in-out infinite;
+        }
+
+        .hero-title {
+            animation: fadeInUp 1s ease-out, glow 3s ease-in-out infinite 1s;
+        }
+
+        .hero-subtitle {
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+    </style>
+</head>
+<body class="">
+    
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="logo high png.png" alt="Robotics Logo" class="w-12 h-12 object-contain">
+                    <span class="text-2xl font-bold gradient-text">ROBOTICS</span>
+                </div>
+                  
+                
+                <button class="btn-primary text-white px-6 py-2.5 rounded-lg font-semibold transform hover:scale-105 transition-all duration-300">
+                    Back to Home
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-gradient py-20 relative overflow-hidden">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="floating-circle" style="top: 10%; left: 10%; width: 100px; height: 100px;"></div>
+            <div class="floating-circle" style="top: 60%; right: 15%; width: 150px; height: 150px; animation-delay: 1s;"></div>
+            <div class="floating-circle" style="bottom: 20%; left: 20%; width: 80px; height: 80px; animation-delay: 2s;"></div>
+            
+            <div class="wave-line" style="top: 30%; left: -10%;"></div>
+            <div class="wave-line" style="top: 70%; right: -10%; animation-delay: 1.5s;"></div>
+        </div>
+
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="animate-fadeInUp">
+                <h1 class="text-5xl md:text-6xl font-bold text-white mb-6 hero-title">
+                    Get In <span class="text-glow">Touch</span>
+                </h1>
+                <p class="text-xl max-w-2xl mx-auto mb-8 hero-subtitle" style="color: var(--text-light);">
+                    Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+                </p>
+                
+                <!-- Animated Icons -->
+                <div class="flex justify-center gap-6 mt-8">
+                    <div class="contact-icon-bounce">
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="contact-icon-bounce" style="animation-delay: 0.2s;">
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="contact-icon-bounce" style="animation-delay: 0.4s;">
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Info Cards -->
+    <section class="py-16 -mt-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover animate-fadeInUp">
+                    <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-4 accent-bg" style="background-color: rgba(124, 95, 220, 0.1);">
+                        <svg class="w-8 h-8 accent-color" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Phone</h3>
+                    <p class="text-gray-600 mb-2">Give us a call</p>
+                    <p class="accent-color font-semibold">9800000000</p>
+                    <p class="accent-color font-semibold">9811111111</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover animate-fadeInUp delay-100">
+                    <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-4" style="background-color: rgba(124, 95, 220, 0.1);">
+                        <svg class="w-8 h-8 accent-color" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Email</h3>
+                    <p class="text-gray-600 mb-2">Send us an email</p>
+                    <p class="accent-color font-semibold">hello@robotics.tech</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover animate-fadeInUp delay-200">
+                    <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-4" style="background-color: rgba(124, 95, 220, 0.1);">
+                        <svg class="w-8 h-8 accent-color" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Office</h3>
+                    <p class="text-gray-600 mb-2">Visit our location</p>
+                    <p class="accent-color font-semibold">Itahari, Sunsari District</p>
+                    <p class="accent-color font-semibold">Koshi Province, Nepal</p>
+                </div>
+            </div>
+            
+            <!-- Main Content Grid -->
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="animate-slideInLeft">
+                    <div class="bg-white rounded-2xl p-8 md:p-10 shadow-lg">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-2">Send Us a Message</h2>
+                        <p class="text-gray-600 mb-8">Fill out the form below and we'll get back to you within 24 hours</p>
+                        
+                        <form class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="firstName">First Name</label>
+                                    <input 
+                                        type="text" 
+                                        id="firstName" 
+                                        name="firstName"
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none border-accent transition-colors"
+                                        style="background-color: rgba(167, 139, 250, 0.1);"
+                                        placeholder="Abc"
+                                        required
+                                    >
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2" for="lastName">Last Name</label>
+                                    <input 
+                                        type="text" 
+                                        id="lastName" 
+                                        name="lastName"
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none border-accent transition-colors"
+                                        style="background-color: rgba(167, 139, 250, 0.1);"
+                                        placeholder="Xyz"
+                                        required
+                                    >
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2" for="email">Email Address</label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email"
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none border-accent transition-colors"
+                                    style="background-color: rgba(167, 139, 250, 0.1);"
+                                    placeholder="example12@gmail.com"
+                                    required
+                                >
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2" for="phone">Phone Number</label>
+                                <input 
+                                    type="tel" 
+                                    id="phone" 
+                                    name="phone"
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none border-accent transition-colors"
+                                    style="background-color: rgba(167, 139, 250, 0.1);"
+                                    placeholder="9800000000"
+                                >
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2" for="message">Message</label>
+                                <textarea 
+                                    id="message" 
+                                    name="message"
+                                    rows="5"
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none border-accent transition-colors resize-none"
+                                    style="background-color: rgba(167, 139, 250, 0.1);"
+                                    placeholder="Tell us more about your inquiry..."
+                                    required
+                                ></textarea>
+                            </div>
+                            
+                            <button 
+                                type="submit"
+                                class="w-full btn-primary text-white py-4 rounded-lg font-bold text-lg transform hover:scale-[1.02] transition-all duration-300 shadow-lg hover:shadow-xl">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Additional Info & Map -->
+                <div class="space-y-8 animate-slideInRight">
+                    <!-- About Section -->
+                    <div class="feature-gradient rounded-2xl p-8 shadow-lg text-white">
+                        <h3 class="text-2xl font-bold mb-4">Why Choose Us?</h3>
+                        <p class="leading-relaxed mb-6" style="color: var(--text-light);">
+                            We offer carefully selected, top-quality products that meet customer standards
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                High-Quality Products
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                Fast & Reliable Delivery
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                Secure Payments
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                Easy Returns & Refunds
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Map -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3565.5826682501865!2d87.27398179999999!3d26.66184139999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ef6dbeef951293%3A0x4e7f0710587ab77c!2sDigital%20Pathshala!5e0!3m2!1sen!2snp!4v1763819104542!5m2!1sen!2snp" 
+                            width="100%" 
+                            height="300" 
+                            style="border: 0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 animate-fadeInUp">
+                <h2 class="text-4xl font-bold underline text-gray-900 mb-4">
+                    Frequently Asked <span class="gradient-text">Questions</span>
+                </h2>
+                <p class="text-gray-600 text-lg">Quick answers to common questions</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <details class="rounded-xl p-6 cursor-pointer animate-fadeInUp" style="background-color: rgba(124, 95, 220, 0.05);">
+                    <summary class="font-bold text-lg cursor-pointer" style="color: var(--brand-dark);">What is your return and refund policy?</summary>
+                    <p class="text-gray-600 mt-4">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.</p>
+                </details>
+                
+                <details class="rounded-xl p-6 cursor-pointer animate-fadeInUp delay-100" style="background-color: rgba(124, 95, 220, 0.05);">
+                    <summary class="font-bold text-lg cursor-pointer" style="color: var(--brand-dark);">What if I receive a damaged or wrong product?</summary>
+                    <p class="text-gray-600 mt-4">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
+                </details>
+                
+                <details class="rounded-xl p-6 cursor-pointer animate-fadeInUp delay-200" style="background-color: rgba(124, 95, 220, 0.05);">
+                    <summary class="font-bold text-lg cursor-pointer" style="color: var(--brand-dark);">What are the shipping charges?</summary>
+                    <p class="text-gray-600 mt-4">aaaaaaaaaaaaaa</p>
+                </details>
+            </div>
+        </div>
+    </section>
+    
+    
+</body>
+</html>
